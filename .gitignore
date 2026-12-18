@@ -1,0 +1,46 @@
+# Dependencias y cachés locales
+node_modules/
+.npm/
+.vite/
+*.tsbuildinfo
+.eslintcache
+
+# Compilaciones y resultados de pruebas
+dist/
+dist-ssr/
+build/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.auth/
+
+# Variables privadas y credenciales. Las plantillas deben usar valores ficticios.
+.env
+.env.*
+!.env.example
+!.env.*.example
+.npmrc
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+supabase/.temp/
+supabase/.branches/
+
+# Registros y archivos temporales
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+.cache/
+tmp/
+
+# Preferencias personales y metadatos del sistema
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store

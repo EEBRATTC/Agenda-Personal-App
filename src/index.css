@@ -1,0 +1,93 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #f5f5ff;
+  background: #0c0c14;
+}
+
+body, h1, p {
+  margin: 0;
+}
+
+#root {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 34%, #211d39, transparent 60%);
+}
+
+main {
+  box-sizing: border-box;
+  width: min(32rem, 100% - 2rem);
+  padding: 3rem clamp(1.25rem, 6vw, 3rem) 2.25rem;
+  text-align: center;
+  border: 1px solid #38364e;
+  border-radius: 1.5rem;
+  background: linear-gradient(160deg, #201f32, #141420 75%);
+  box-shadow: 0 1.5rem 5rem #0004;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.notebook {
+  width: 2.5rem;
+  padding: 0.9rem;
+  color: #c1adff;
+  background: #342b55;
+  border: 1px solid #554478;
+  border-radius: 1.25rem;
+}
+
+h1 {
+  margin-top: 1.25rem;
+  font-size: clamp(1.65rem, 7vw, 2.5rem);
+  letter-spacing: -0.045em;
+}
+
+.subtitle {
+  margin-top: 0.35rem;
+  font-size: 1.125rem;
+  color: #b9b6d0;
+}
+
+.message, footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.message {
+  margin: 2rem 0 1.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid #343246;
+  color: #dddce9;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.message svg {
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  color: #66ddba;
+}
+
+footer {
+  color: #aaa7c1;
+  font-size: 0.875rem;
+}
+
+footer span {
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.45rem;
+  color: #cebfff;
+  background: #302945;
+  font-variant-numeric: tabular-nums;
+}
