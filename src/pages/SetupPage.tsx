@@ -1,4 +1,4 @@
-export default function App() {
+export default function SetupPage() {
   return (
     <main>
       <svg className="notebook" viewBox="0 0 32 32" aria-hidden="true">

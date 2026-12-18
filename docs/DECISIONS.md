@@ -13,6 +13,13 @@ Fecha de registro 2026-12-16. La [Guía Maestra](MASTER_GUIDE.md) contiene el al
 | D-005 | Usar persistencia local provisional en V0.1. Desde V0.2, PostgreSQL en Supabase será la fuente oficial con Auth, Realtime y políticas RLS por propietario. | Separar los datos por cuenta. La consulta sin conexión del producto conectado se limita inicialmente a datos ya sincronizados en IndexedDB. |
 | D-006 | Priorizar web adaptable y PWA. Separar el envío y la confirmación de un aviso de la finalización de la actividad. | Cada plataforma tiene permisos y límites propios. Comprobar Web Push en dispositivos reales antes de V0.4. |
 
+## Aplicadas en CODEX-003 · 2026-12-18
+
+| ID | Decisión | Motivo o consecuencia |
+| --- | --- | --- |
+| D-007 | Conservar la base validada de CODEX-002 en el primer commit local `1590cbd`, sin el saludo del ejercicio. | Permite comparar la reorganización con una referencia anterior y recuperable. |
+| D-008 | Separar el arranque, la composición y la página de comprobación con importaciones relativas directas. Conservar el CSS en `shared/styles/global.css`. | Mantiene la apariencia y evita crear módulos de dominio o componentes sin uso. La [arquitectura](ARCHITECTURE.md) distingue lo implementado de los ejemplos futuros. |
+
 ## Pendientes de validación
 
 - Elegir versiones de dependencias, alojamiento y adaptador local concreto para V0.1. IndexedDB es la opción prevista y una alternativa sencilla requeriría acuerdo.

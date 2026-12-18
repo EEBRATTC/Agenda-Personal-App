@@ -49,4 +49,6 @@ Desde la raíz del proyecto, ejecuta cada comando por separado.
 
 ## Cómo orientarse
 
+La [arquitectura del frontend](docs/ARCHITECTURE.md) explica cómo se organiza el código desde CODEX-003. [main.tsx](src/main.tsx) monta [App](src/app/App.tsx), que muestra [SetupPage](src/pages/SetupPage.tsx). Los estilos se cargan desde [global.css](src/shared/styles/global.css).
+
 La [Guía Maestra](docs/MASTER_GUIDE.md) reúne los requisitos, las reglas de negocio y el plan de versiones. Consulta las [decisiones](docs/DECISIONS.md) para distinguir acuerdos y propuestas, y el [historial](CHANGELOG.md) para saber qué se realizó. El [registro de aprendizaje](docs/learning/LEARNING_LOG.md) explica cómo comprobar lo aprendido. [AGENTS.md](AGENTS.md) define las instrucciones de trabajo para Codex.

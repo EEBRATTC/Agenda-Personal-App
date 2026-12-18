@@ -2,6 +2,12 @@
 
 ## Sin publicar · V0.0 en curso
 
+### 2026-12-18 · CODEX-003 y CODEX-003-R1
+
+- Se retiró el saludo temporal del ejercicio y se comprobó que los tres archivos compilados coincidían con la base de CODEX-002. El primer commit local `1590cbd` conserva esa base.
+- Después del commit se separó la composición de la pantalla de comprobación y se trasladó el CSS sin cambiar sus reglas. Se documentó la [arquitectura](docs/ARCHITECTURE.md).
+- Las capturas anteriores y posteriores coincidieron en escritorio (1280 × 720) y móvil simulado (360 × 740).
+
 ### 2026-12-16 · CODEX-002
 
 - Se inicializó `agenda-eduardo` 0.0.0 como proyecto privado en la raíz con React y React DOM 19.3.1, TypeScript 6.0.3, Vite 8.4.4 y ESLint 10.17.0. Se generó `package-lock.json`.
