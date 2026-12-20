@@ -1,0 +1,59 @@
+# Sistema de diseño · V0.0
+
+Agenda Eduardo usa un tema oscuro para distinguir con rapidez qué se puede editar, qué acción es principal y qué avisos requieren atención. La [demostración](../src/pages/SetupPage.tsx) permite comprobar estas decisiones con ejemplos locales. Los estados de actividad son muestras visuales. La página no guarda datos ni emite notificaciones.
+
+## Valores del tema
+
+La única fuente de valores en ejecución es el bloque `@theme` de [global.css](../src/shared/styles/global.css). Un token es una decisión de diseño con nombre. Por ejemplo, `--color-accent` representa la acción principal y genera utilidades como `bg-accent` y `text-accent`.
+
+| Variable | Valor | Uso | Contraste medido |
+| --- | --- | --- | --- |
+| `--color-canvas` | #0F1117 | Fondo y texto del botón principal | 10,14:1 sobre accent |
+| `--color-panel` | #161A23 | Secciones y cabecera | 15,89:1 con ink |
+| `--color-raised` | #1E2430 | Control secundario | 14,20:1 con ink |
+| `--color-line` | #303746 | Separadores decorativos | 1,46:1 sobre panel |
+| `--color-control` | #6B768C | Contorno de controles | 3,81:1 sobre panel y 3,40:1 sobre raised |
+| `--color-ink` | #F1F5F9 | Texto principal | 17,22:1 sobre canvas |
+| `--color-muted` | #A6B0C3 | Texto secundario | 7,98:1 sobre panel |
+| `--color-accent` | #2DD4BF | Acción principal e iconos | 9,35:1 sobre panel |
+| `--color-accent-hover` | #5EEAD4 | Foco y acción al pasar el puntero | 11,77:1 sobre panel |
+| `--color-accent-active` | #24C2AF | Acción principal pulsada | 8,46:1 con canvas |
+| `--color-highlight` | #A78BFA | Acento secundario | 6,93:1 con canvas |
+| `--color-success` | #4ADE80 | Completada | 8,21:1 sobre tinte propio al 10 % |
+| `--color-warning` | #FBBF24 | Aviso importante | 8,93:1 sobre tinte propio al 8 % |
+| `--color-danger` | #F87171 | Borrado y validación | 6,29:1 sobre panel |
+| `--color-info` | #60A5FA | Aviso informativo | 6,05:1 sobre tinte propio al 8 % |
+
+Los cálculos usan luminancia relativa sRGB y composición de los tintes sobre el panel. El cuerpo de los avisos usa ink y supera 13:1 en ambos fondos. Se reservó line para bordes decorativos porque no alcanza 3:1. Los contornos que identifican campos y el botón secundario usan control. La acción principal lleva texto oscuro para superar 4,5:1.
+
+## Escala y distribución
+
+- Fuente del sistema con Segoe UI como primera opción. Texto general de 1 rem, secundario de 0,875 rem, encabezados de sección de 1,125 rem y título de 1,75 a 2 rem mediante `clamp`. Equivalen a 16, 14, 18 y 28–32 px con la configuración habitual.
+- Espaciado base de 0,25 rem. Por ejemplo, `gap-3` separa 12 px y `p-6` añade 24 px con una raíz de 16 px. Radios de 8 px para controles y 12 px para secciones. La etiqueta de versión usa 6 px.
+- Una columna inicial. Con `lg:grid-cols-2` los controles y avisos se colocan en paralelo desde 64 rem. La paleta pasa de dos a tres y a seis columnas. Botones e indicadores pasan a otra fila si hace falta. `wrap-anywhere` permite dividir mensajes largos.
+- Las transiciones de color duran 200 ms con `motion-safe`. Cuando se solicita movimiento reducido se omiten.
+
+## Componentes y estados
+
+| Componente | Contrato y comportamiento |
+| --- | --- |
+| [Button](../src/shared/components/Button.tsx) | Botón nativo. Variantes `primary`, `secondary` y `danger`. El tipo predeterminado es `button`. Declarar `submit` para enviar. Incluye hover, pulsación, foco y deshabilitado. |
+| [TextField](../src/shared/components/TextField.tsx) | Campo controlado y etiqueta vinculada mediante `useId`. El error visible se asocia con `aria-describedby` y `aria-invalid`. Permite enfocar el campo desde el formulario. |
+| [Checkbox](../src/shared/components/Checkbox.tsx) | Casilla nativa con etiqueta pulsable. Usa `checked` y `onChange`. Admite teclado y estado deshabilitado. |
+| [StatusBadge](../src/shared/components/StatusBadge.tsx) | Indicador de lectura con texto, icono y tono. La página asigna el significado de cada estado. |
+| [Icon](../src/shared/components/Icon.tsx) | SVG local con trazo del color heredado. Se oculta a tecnologías asistivas porque lo acompaña texto explícito. |
+
+Los avisos son ejemplos de la página. Un círculo con información y un triángulo de advertencia acompañan títulos y mensajes. La vista usa `role="status"` para anunciar cambios sin interrumpir con una alarma. El error de entrada usa `role="alert"`. El botón Borrar se desactiva con el campo vacío. Restablecer recupera los dos ejemplos, el texto y la casilla iniciales.
+
+## Tailwind y personalización
+
+[Vite](../vite.config.ts) conserva el complemento React e incorpora [la integración oficial de Tailwind](https://tailwindcss.com/docs/installation/using-vite). La importación de Tailwind incluye Preflight. La capa base fija el tema, los colores de raíz y el foco visible de 3 px con separación de 3 px. La apariencia de cada panel y de los iconos se define donde se usan. Evitar selectores globales para `main`, `footer` o `svg`.
+
+La [detección de clases](https://tailwindcss.com/docs/detecting-classes-in-source-files) se limita a `src/` con `source("../../")` desde esta hoja para excluir los ejemplos de la documentación. Usar clases completas, incluso en mapas de variantes. Elegir el token por función. Para experimentar con el color principal, editar solo `--color-accent` y revisar también el contraste con canvas y panel. Un futuro tema podrá sobrescribir estas variables bajo un selector de tema. El selector y la persistencia quedan pendientes.
+
+## Revisión manual
+
+1. Ejecutar `npm run dev` y repetir con `npm run build` seguido de `npm run preview`.
+2. Recorrer con Tab los controles. Alternar la casilla con Espacio y enviar con Enter. Comprobar ambos avisos, el error de entrada vacía y la restauración de los ejemplos.
+3. Revisar los anchos de 1440, 1280, 768, 390 y 360 px. Probar texto largo sin espacios. Los botones, el campo y la etiqueta de la casilla deben ofrecer al menos 44 px de alto con la escala habitual.
+4. Al cambiar colores, volver a medir los pares reales, incluidos los tintes. Objetivos de 4,5:1 para texto normal y 3:1 para texto grande y señales visuales necesarias de los controles. Estas comprobaciones parciales no certifican conformidad integral.

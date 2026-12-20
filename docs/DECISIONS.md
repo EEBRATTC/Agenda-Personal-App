@@ -20,6 +20,14 @@ Fecha de registro 2026-12-16. La [Guía Maestra](MASTER_GUIDE.md) contiene el al
 | D-007 | Conservar la base validada de CODEX-002 en el primer commit local `1590cbd`, sin el saludo del ejercicio. | Permite comparar la reorganización con una referencia anterior y recuperable. |
 | D-008 | Separar el arranque, la composición y la página de comprobación con importaciones relativas directas. Conservar el CSS en `shared/styles/global.css`. | Mantiene la apariencia y evita crear módulos de dominio o componentes sin uso. La [arquitectura](ARCHITECTURE.md) distingue lo implementado de los ejemplos futuros. |
 
+## Aplicadas en CODEX-004 · 2026-12-18
+
+| ID | Decisión | Motivo o consecuencia |
+| --- | --- | --- |
+| D-009 | Registrar la arquitectura aprobada en el segundo commit local `8ea53d4`. | Permite revisar por separado los cambios visuales. |
+| D-010 | Integrar Tailwind CSS 4.3.5 con `@tailwindcss/vite` y centralizar los valores semánticos en CSS. | Conserva React y Vite. El [sistema de diseño](DESIGN_SYSTEM.md) explica cómo ajustar colores y medir contraste. |
+| D-011 | Usar controles nativos y componentes tipados. Mantener mensajes y selección temporal en la página de prueba. | Permite evaluar interacción y estados sin almacenamiento, permisos o avisos reales. La propuesta visual queda para revisión. |
+
 ## Pendientes de validación
 
 - Elegir versiones de dependencias, alojamiento y adaptador local concreto para V0.1. IndexedDB es la opción prevista y una alternativa sencilla requeriría acuerdo.

@@ -47,9 +47,9 @@ Se eligió TypeScript 6.0.3 porque `typescript-eslint` 8.76.0 declara compatibil
 - `package-lock.json` registra las versiones resueltas, incluidas las dependencias de otros paquetes. Permite reproducir la instalación con `npm ci`. Ambos archivos deben acompañar al código cuando se autorice el commit.
 - `node_modules/` almacena los paquetes instalados y los ejecutables locales. Git lo ignora, al igual que la salida de producción en `dist/`.
 
-### Experimento reversible
+### Experimento reversible de CODEX-002 (versión histórica)
 
-Con `npm run dev` activo, cambia por unos segundos «Organizador personal» en `src/pages/SetupPage.tsx`, guarda y observa la actualización en el navegador. Después restaura el texto y guarda otra vez. En desarrollo, Vite actualiza la pantalla al editar el código. En producción se utilizan los archivos generados por `npm run build`, que primero comprueba los tipos. Para ver el resultado compilado usa `npm run preview`. Si editas después el código, vuelve a compilar para actualizar esa vista.
+En la pantalla anterior se podía cambiar «Organizador personal» en `src/pages/SetupPage.tsx` para observar la actualización en el navegador. En desarrollo, Vite actualiza la pantalla al editar el código. En producción se utilizan los archivos generados por `npm run build`, que primero comprueba los tipos. Para ver el resultado compilado usa `npm run preview`. Si editas después el código, vuelve a compilar para actualizar esa vista.
 
 En CODEX-002 se comprobó que la pantalla se mostraba a 1280 × 720 y 360 × 740 sin errores ni advertencias de consola. El tamaño pequeño se simuló en el navegador. Queda pendiente probar en un teléfono físico.
 
@@ -70,8 +70,24 @@ Las rutas de importación se leen desde el archivo que importa. En `main.tsx`, `
 ### Ejercicio de solo lectura
 
 1. Ejecuta `git log --oneline` y localiza `1590cbd`.
-2. Ejecuta `git show 1590cbd:src/App.tsx` para leer el componente en su ruta histórica sin sustituir archivos. Busca «Organizador personal» y localiza ese texto en la página actual.
+2. Ejecuta `git show 1590cbd:src/App.tsx` para leer el componente en su ruta histórica sin sustituir archivos. Busca «Organizador personal» y localiza ese texto en `git show 8ea53d4:src/pages/SetupPage.tsx`.
 3. Ejecuta `git diff 1590cbd -- src/main.tsx`. Sigue las dos importaciones modificadas en el editor. ¿Cuál lleva al texto y cuál al color del título?
 4. Comprueba la respuesta en `SetupPage.tsx` y en la propiedad `color` de `:root` en `global.css`. Ejecuta `git status --short --untracked-files=all` para ver también los archivos nuevos que aún no aparecen en `git diff`.
 
 Para recuperar solo un fragmento, consulta su versión con `git show`, compara y copia únicamente lo que necesites tras revisar tu trabajo actual. Si en el futuro necesitas la base completa, `git archive` permite exportar el commit a un ZIP con un nombre libre para examinarlo en otra carpeta, sin cambiar de rama ni descartar cambios.
+
+## 2026-12-18 · CODEX-004 · Del tema al control
+
+En CSS convencional, una regla como `display: grid` se escribe dentro de un selector. Tailwind genera esa regla a partir de la utilidad `grid`. En React, `className="grid gap-5 lg:grid-cols-2"` aplica las clases al elemento HTML. La distribución empieza con una columna y muestra dos desde 64 rem. Las reglas comunes como `:focus-visible` siguen en CSS.
+
+Una variable CSS conserva un valor que se consulta con `var(...)`. Un token de diseño nombra una decisión visual por su propósito. En [global.css](../../src/shared/styles/global.css), `--color-accent` es el token de la acción principal. Tailwind lee `@theme` y crea `bg-accent` y `text-accent`.
+
+Las props son datos o funciones que recibe un componente. [Button](../../src/shared/components/Button.tsx) se reutiliza tres veces. La prop `variant="secondary"` elige el estilo de Restablecer y `onClick={reset}` indica qué hacer al pulsarlo. El botón principal envía el formulario y también funciona con Enter.
+
+En [SetupPage](../../src/pages/SetupPage.tsx), `useState(initialText)` devuelve el texto actual y una función para sustituirlo. `onChange` lee `event.target.value` en el campo y `event.target.checked` en la casilla. Al cambiar el estado, React vuelve a representar la vista. Al recargar se vuelven a usar los valores iniciales.
+
+### Tres ejercicios breves
+
+1. Escribe un mensaje, pulsa Mostrar aviso y repite con la casilla marcada. Comprueba qué aviso se modifica en cada caso. Pulsa Restablecer.
+2. Recorre los controles con Tab. Activa Borrar con Enter y vuelve a pulsar Enter con el campo vacío. Comprueba el foco, el error y el botón deshabilitado. Vuelve a escribir.
+3. Con `npm run dev`, cambia temporalmente `--color-accent` a `#A78BFA`. Observa el botón, los iconos y la muestra principal. Deshaz solo esa edición y guarda. Comprueba con `git diff -- src/shared/styles/global.css` que el acento vuelve a ser `#2DD4BF`.

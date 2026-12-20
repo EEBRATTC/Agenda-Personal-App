@@ -6,7 +6,7 @@ Agenda personal para planificar el día, organizar actividades y consultar el ca
 
 V0.0 en curso. Se completó el diagnóstico del entorno y se prepararon el repositorio local y la documentación base. Al cierre de CODEX-001 todavía no había una aplicación ejecutable, dependencias instaladas ni servicios configurados.
 
-Desde CODEX-002 se puede ejecutar una pantalla de comprobación en español con React, TypeScript estricto, Vite y CSS básico. Aún no incluye funciones de agenda ni servicios externos.
+Desde CODEX-002 se puede ejecutar la aplicación con React, TypeScript estricto y Vite. En CODEX-004 la pantalla de comprobación presenta el [sistema de diseño oscuro](docs/DESIGN_SYSTEM.md) con Tailwind CSS. Aún no incluye funciones de agenda ni servicios externos.
 
 La primera versión local (V0.1) se centrará en crear, consultar y editar actividades, gestionar sus estados y fechas, y recuperar elementos de la papelera. La persistencia local del prototipo será provisional. Usa datos de prueba.
 
@@ -18,7 +18,7 @@ Entorno probado con Node.js 24.16.0 y npm 11.13.0. Abre PowerShell en la carpeta
 npm run dev
 ```
 
-Abre la dirección local que Vite muestre en la terminal, normalmente `http://localhost:5173/`. Debes ver «Agenda Eduardo» y el mensaje «Base tecnológica inicializada correctamente». Para detener el servidor, pulsa Ctrl+C en esa terminal.
+Abre la dirección local que Vite muestre en la terminal, normalmente `http://localhost:5173/`. En «Sistema de diseño», escribe un mensaje y pulsa «Mostrar aviso». Marca «Marcar como importante» y prueba de nuevo para comparar los dos estilos. «Borrar» vacía el campo y «Restablecer» recupera los ejemplos. Los cambios se mantienen solo en memoria y no se envían notificaciones. Para detener el servidor, pulsa Ctrl+C en esa terminal.
 
 ## Verificación y previsualización
 

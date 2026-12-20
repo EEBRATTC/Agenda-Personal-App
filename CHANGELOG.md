@@ -2,6 +2,13 @@
 
 ## Sin publicar · V0.0 en curso
 
+### 2026-12-18 · CODEX-004
+
+- El segundo commit local `8ea53d4` registró la arquitectura aprobada de CODEX-003 antes de cambiar el diseño.
+- Se integraron Tailwind CSS y su complemento oficial de Vite en versión 4.3.5, conservando las versiones previas del proyecto.
+- Se creó el [sistema de diseño](docs/DESIGN_SYSTEM.md) y una demostración local con controles tipados, cinco estados y dos niveles de aviso. Se comprobaron teclado, contraste, compilación y cinco tamaños de ventana.
+- Se conservó el acento turquesa `#2DD4BF` elegido por el propietario y se ajustaron el foco y los estados interactivos.
+
 ### 2026-12-18 · CODEX-003 y CODEX-003-R1
 
 - Se retiró el saludo temporal del ejercicio y se comprobó que los tres archivos compilados coincidían con la base de CODEX-002. El primer commit local `1590cbd` conserva esa base.
