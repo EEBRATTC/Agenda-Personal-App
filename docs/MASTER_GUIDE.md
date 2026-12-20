@@ -1,10 +1,10 @@
 # Agenda Eduardo — Guía Maestra V1.0
 
 **Fecha:** 16 de diciembre de 2026  
-**Estado:** decisiones funcionales y arquitectónicas iniciales aprobadas. Implementación pendiente  
+**Estado:** implementación local V0.1, sujeta a revisión técnica\
 **Nombre técnico provisional:** `agenda-eduardo`  
 **Propietario del producto:** Eduardo  
-**Último hito:** CODEX-000, diagnóstico completado y aprobado.
+**Último hito aprobado:** CODEX-004, sistema de diseño oscuro con acento turquesa.
 
 ## 1. Visión y alcance
 
@@ -235,5 +235,11 @@ Documentos previstos: README.md, AGENTS.md, CHANGELOG.md, docs/MASTER_GUIDE.md, 
 La numeración mantiene el plan de dirección previo, no la secuencia alternativa sugerida por CODEX-000.
 
 ## 10. Estado y límites
+
+### Ampliación autorizada para V0.1
+
+El encargo integral CODEX-005 a CODEX-009 adelanta calendario mensual y semanal, bloques de tiempo, subtareas, categorías, vencimientos, cronómetro, tiempo manual, avisos internos y respaldo local con restauración. La agenda funciona con IndexedDB en el navegador. Los avisos se calculan con la aplicación abierta. Las decisiones de sincronización, permisos y avisos del sistema mantienen su alcance en las etapas posteriores.
+
+La versión local, la evidencia de pruebas y los puntos pendientes se registran en [V0.1_STATUS.md](V0.1_STATUS.md). La implementación y las validaciones no sustituyen la aprobación de la dirección técnica.
 
 Al cierre de CODEX-000, completado y aprobado, el proyecto aún no tenía repositorio, dependencias, frontend ni base de datos. Este archivo documenta requisitos, no acredita implementación. Las prioridades nuevas, criterios de salida y decisiones técnicas no cerradas son propuestas de dirección para revisión. El modelo relacional y el diseño de notificaciones se especificarán antes de implementarlos.

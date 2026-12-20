@@ -1,6 +1,12 @@
 # Historial de cambios
 
-## Sin publicar · V0.0 en curso
+## Sin publicar · V0.1
+
+- Mi día, navegación, actividades, calendario, filtros, historial, categorías y papelera.
+- IndexedDB con registros de tiempo, cronómetro recuperable, avisos internos y preferencias.
+- Exportación y restauración JSON con validación y copia anterior. Pruebas y alcance en [QA](docs/QA.md) y [estado de V0.1](docs/V0.1_STATUS.md).
+
+## V0.0
 
 ### 2026-12-18 · CODEX-004
 

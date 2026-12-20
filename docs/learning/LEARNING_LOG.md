@@ -91,3 +91,23 @@ En [SetupPage](../../src/pages/SetupPage.tsx), `useState(initialText)` devuelve 
 1. Escribe un mensaje, pulsa Mostrar aviso y repite con la casilla marcada. Comprueba qué aviso se modifica en cada caso. Pulsa Restablecer.
 2. Recorre los controles con Tab. Activa Borrar con Enter y vuelve a pulsar Enter con el campo vacío. Comprueba el foco, el error y el botón deshabilitado. Vuelve a escribir.
 3. Con `npm run dev`, cambia temporalmente `--color-accent` a `#A78BFA`. Observa el botón, los iconos y la muestra principal. Deshaz solo esa edición y guarda. Comprueba con `git diff -- src/shared/styles/global.css` que el acento vuelve a ser `#2DD4BF`.
+
+## V0.1 · Del formulario a IndexedDB
+
+### Nivel 1 · Interfaz
+
+`ActivityRow` recibe props como `item`, `edit` y `start`. La lista usa `map` y la clave estable `item.id` para que React identifique la misma fila aunque cambie de vista. En `ActivityForm`, `useState` conserva el borrador. `onChange` actualiza su propiedad y `onSubmit` valida antes de guardar.
+
+Ejercicio reversible. Crea una actividad ficticia, abre su formulario y altera el título. Usa Escape para observar la confirmación y descarta la edición. Envía la actividad de prueba a papelera cuando termines.
+
+### Nivel 2 · Dominio y datos
+
+`model.ts` define tipos como `Activity` y `AgendaData`. `dates.ts` conserva el día de calendario hasta que se necesita un instante, por ejemplo el momento de un aviso. `useAgenda` usa `useEffect` para instalar y retirar temporizadores y suscripciones. `await repository.update(...)` espera una promesa que se resuelve después de la transacción. IndexedDB permite guardar la misma agenda en el perfil al cerrar el navegador.
+
+Ejercicio reversible. En un perfil temporal, crea una tarea con fecha límite, cámbiale la fecha planificada y verifica que el límite se conserva. Exporta JSON y examina las propiedades en un editor de texto.
+
+### Nivel 3 · Pruebas y cambios
+
+`tests/domain.test.ts` comprueba reglas con fechas fijas. Los escenarios de `tests/browser` verifican integración con formularios, persistencia y varias pestañas. Los enlaces hash identifican la vista sin cambiar el origen de IndexedDB. `git log --oneline` muestra los puntos de recuperación y `git diff 6669cf4` permite estudiar la evolución desde el sistema de diseño.
+
+Ejercicio reversible. Ejecuta `npm test` y estudia el caso de medianoche. Cambia la fecha en una copia del caso, predice el resultado y restaura la prueba tras comprobarlo.

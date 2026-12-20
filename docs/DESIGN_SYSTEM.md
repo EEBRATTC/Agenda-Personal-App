@@ -1,6 +1,6 @@
-# Sistema de diseño · V0.0
+# Sistema de diseño · V0.1
 
-Agenda Eduardo usa un tema oscuro para distinguir con rapidez qué se puede editar, qué acción es principal y qué avisos requieren atención. La [demostración](../src/pages/SetupPage.tsx) permite comprobar estas decisiones con ejemplos locales. Los estados de actividad son muestras visuales. La página no guarda datos ni emite notificaciones.
+Agenda Eduardo usa un tema oscuro para distinguir qué se puede editar, qué acción es principal y qué avisos requieren atención. La [pantalla Mi día](../src/pages/MyDayPage.tsx) aplica la paleta turquesa a los datos locales. El código de la demostración de CODEX-004 queda como referencia histórica fuera del flujo de navegación.
 
 ## Valores del tema
 
@@ -52,6 +52,8 @@ Los avisos son ejemplos de la página. Un círculo con información y un triáng
 La [detección de clases](https://tailwindcss.com/docs/detecting-classes-in-source-files) se limita a `src/` con `source("../../")` desde esta hoja para excluir los ejemplos de la documentación. Usar clases completas, incluso en mapas de variantes. Elegir el token por función. Para experimentar con el color principal, editar solo `--color-accent` y revisar también el contraste con canvas y panel. Un futuro tema podrá sobrescribir estas variables bajo un selector de tema. El selector y la persistencia quedan pendientes.
 
 ## Revisión manual
+
+En V0.1, comprueba la navegación lateral y la inferior, la lectura de prioridades, el contraste de los avisos, el foco dentro de diálogos y los textos largos en la lista. Los pasos de la demostración de CODEX-004 quedan como referencia del commit `6669cf4`.
 
 1. Ejecutar `npm run dev` y repetir con `npm run build` seguido de `npm run preview`.
 2. Recorrer con Tab los controles. Alternar la casilla con Espacio y enviar con Enter. Comprobar ambos avisos, el error de entrada vacía y la restauración de los ejemplos.
