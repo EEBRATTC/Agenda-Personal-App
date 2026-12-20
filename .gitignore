@@ -44,3 +44,15 @@ tmp/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Respaldos privados generados por la agenda
+agenda-eduardo-????-??-??T??-??-??-???Z*.json
+/backups/
+/respaldos/
+
+# Configuración de credenciales local
+credentials.local.json
+secrets.local.json
+.aws/
+.netrc
+*.bundle

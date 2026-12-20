@@ -38,3 +38,5 @@ Vitest ejecuta las pruebas de dominio. Playwright usa Microsoft Edge, puertos de
 - Estructura, persistencia e interfaz. [Arquitectura](docs/ARCHITECTURE.md) · [Datos](docs/DATABASE.md) · [Sistema de diseño](docs/DESIGN_SYSTEM.md)
 - Trazabilidad y aprendizaje. [Decisiones](docs/DECISIONS.md) · [Historial](CHANGELOG.md) · [Bitácora](docs/learning/LEARNING_LOG.md)
 - Validaciones y pendientes. [Estado de V0.1](docs/V0.1_STATUS.md)
+
+- Reglas para manejar secretos, datos y publicaciones. [Seguridad](docs/SECURITY.md)
