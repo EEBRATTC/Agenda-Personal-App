@@ -1,9 +1,15 @@
 import * as z from 'zod'
-import { dataSchema, type AgendaData } from '../domain/model'
+import { dataSchema, currentData, completeData, type AgendaData } from '../domain/model'
 
-const backup = z.object({ format: z.literal('agenda-eduardo'), version: z.literal(1), exportedAt: z.iso.datetime(), data: dataSchema })
+const header = { format: z.literal('agenda-eduardo'), exportedAt: z.iso.datetime() }
+const backup = z.discriminatedUnion('version', [
+  z.object({...header, version:z.literal(1), data:dataSchema}),
+  z.object({...header, version:z.literal(2), data:currentData}),
+  z.object({...header, version:z.literal(3), data:currentData}),
+  z.object({...header, version:z.literal(4), data:completeData}),
+])
 export function serialize(data: AgendaData, now = Date.now()) {
-  return JSON.stringify({ format: 'agenda-eduardo', version: 1, exportedAt: new Date(now).toISOString(), data }, null, 2)
+  return JSON.stringify({ format: 'agenda-eduardo', version: 4, exportedAt: new Date(now).toISOString(), data }, null, 2)
 }
 
 export function parseBackup(text: string) {

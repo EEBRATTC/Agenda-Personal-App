@@ -1,11 +1,12 @@
-import { useState } from 'react'
-import { addDays, addMonths, displayDate } from '../../domain/dates'
+import { occupies } from '../../domain/intervals'
+import { useEffect, useState } from 'react'
+import { addDays, addMonths, displayDate, localDate } from '../../domain/dates'
 import type { Activity } from '../../domain/model'
 import { active } from '../../domain/activities'
 
-type Props = { date: string; today: string; activities: Activity[]; select: (date: string) => void; large?: boolean }
+type Props = { date: string; today: string; activities: Activity[]; select: (date: string) => void; loadRange?:(from:string,to:string)=>void; zone:string; large?: boolean }
 
-export default function Calendar({ date, today, activities, select, large = false }: Props) {
+export default function Calendar({ date, today, activities, select, loadRange, zone, large = false }: Props) {
   const [month, setMonth] = useState(date.slice(0,7))
   const [week, setWeek] = useState(false)
   const [weekDate, setWeekDate] = useState(date)
@@ -14,8 +15,14 @@ export default function Calendar({ date, today, activities, select, large = fals
   const start = addDays(first,-offset)
   const count = week ? 7 : Math.ceil((offset + Number(addDays(addMonths(first,1),-1).slice(-2))) / 7) * 7
   const days = Array.from({length:count}, (_,i) => addDays(start,i))
+  const last=days[count-1]
+  useEffect(()=>{loadRange?.(start,last)},[start,last,loadRange])
   const totals = new Map<string, number>()
-  for (const a of activities) if (active(a) && a.plannedDate) totals.set(a.plannedDate,(totals.get(a.plannedDate) ?? 0)+1)
+  for (const a of activities.filter(active)) {
+    const dates=new Set([a.plannedDate,a.deadlineDate,a.completedAt!==null?localDate(a.completedAt,zone):null])
+    if(a.endDate)for(const day of days)if(occupies(a,day))dates.add(day)
+    for(const day of dates) if(day) totals.set(day,(totals.get(day)??0)+1)
+  }
 
   function move(step: number) {
     if (week) setWeekDate(d => addDays(d,step*7))

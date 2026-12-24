@@ -1,5 +1,21 @@
 # Historial de cambios
 
+## V0.1.4 · CODEX-013, revisión local
+
+Lista rápida con creación y cumplimiento, Notas con categorías independientes, papelera compartida y respaldo 4. Se agrupan los campos temporales, se aclaran los plazos, se admite la hora abreviada y se amplía el diagnóstico de IndexedDB. Sigue abierta la incidencia del perfil habitual de Brave. [Estado](docs/V0.1.4_STATUS.md) · [Aceptación](docs/V0.1.4_ACCEPTANCE.md)
+
+## V0.1.3 · CODEX-012, revisión local
+
+Horario proporcional y vencimientos independientes, desglose de tiempo por jornada, sonidos y volumen, detalle de papelera, selección múltiple, retirada de fechas y horas, controles de 12 y 24 horas y diagnóstico de IndexedDB. [Estado](docs/V0.1.3_STATUS.md) · [Aceptación](docs/V0.1.3_ACCEPTANCE.md)
+
+## V0.1.2 · CODEX-011, revisión local
+
+Formulario con acciones persistentes, planificación entre jornadas, carriles de solape, estado rápido, vistas por pestaña, gestión de segundos y eliminación de tiempos, avisos locales coordinados, selección de pendientes y diagnóstico de IndexedDB. [Matriz de impacto y aceptación](docs/V0.1.2_ACCEPTANCE.md).
+
+## V0.1.1 · CODEX-010, revisión local
+
+Planificación y plazos independientes, bloques con tareas vinculadas, ejecución de subtareas, distinción de duplicados, categorías en el formulario, avisos de inicio o límite e independientes, rutinas diarias y modo minimalista. IndexedDB y exportaciones pasan al formato 2. La [matriz de aceptación](docs/V0.1.1_ACCEPTANCE.md) permite revisar cada requisito.
+
 ## Sin publicar · V0.1
 
 - Mi día, navegación, actividades, calendario, filtros, historial, categorías y papelera.

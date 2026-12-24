@@ -62,7 +62,7 @@ describe('actividades', () => {
     const data=emptyData(), a=create(data)
     a.deadlineDate=day;data.preferences.missed='move'
     maintain(data,now+3*dayMs);maintain(data,now+3*dayMs)
-    expect(a.plannedDate).toBe(addDays(day,3))
+    expect(a.plannedDate).toBe(day)
     expect(a.deadlineDate).toBe(day)
   })
 })

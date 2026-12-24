@@ -38,7 +38,16 @@ Fecha de registro 2026-12-16. La [Guía Maestra](MASTER_GUIDE.md) contiene el al
 | D-015 | Validar los respaldos con Zod y guardar el estado previo en la misma transacción de restauración. | El reemplazo es completo y recuperable. |
 | D-016 | Usar Vitest para el dominio y Playwright con Edge y perfiles temporales para los flujos de navegador. | Permite reproducir pruebas sin tocar la agenda del propietario. |
 
+## Aplicadas en CODEX-010
+
+- Mantener una sola agenda local en ambos modos. Calendarizar las rutinas diarias por ventanas finitas y preservar el estado de cada ocurrencia. El alcance futuro en una edición conserva las excepciones con trabajo registrado.
+- Bloquear nuevas contradicciones entre planificación y plazo. Reprogramar una vencida requiere confirmación explícita. Mover automáticamente deja los conflictos para revisión individual.
+- El aviso vinculado elige Inicio o Fecha límite. Criterio provisional: un límite sin hora necesita hora explícita para su aviso. Para inicio sin horario se guarda una referencia individual a partir de la preferencia vigente.
+- Conservar lectura del formato 1 y generar formato 2. Ver el [modelo local](DATABASE.md).
+
 ## Pendientes de validación
+
+- Revisar el [diseño de colaboración](COLLABORATION_PROPOSAL.md) antes de diseñar tablas, permisos o servicios.
 
 - Elegir alojamiento para las etapas publicadas.
 - Definir el modelo relacional, la concurrencia entre dispositivos, las recurrencias complejas y la purga de la papelera.
@@ -46,3 +55,17 @@ Fecha de registro 2026-12-16. La [Guía Maestra](MASTER_GUIDE.md) contiene el al
 - Evaluar Tauri, las alarmas nativas y los modos avanzados de ventana. La rama `develop` también queda como opción.
 
 Las prioridades propuestas y los criterios de salida se revisarán conforme avance el proyecto. Al aprobar una propuesta, registrar aquí su fecha, motivo y efecto, y anotar el cambio en el [historial](../CHANGELOG.md).
+
+## Aplicadas en CODEX-011
+
+Se exige una fecha de fin explícita para cruzar medianoche. La vista seleccionada en la barra de Mi día pertenece a la pestaña, mientras que la vista predeterminada de Configuración es de la agenda. Preguntarme guarda la fecha de revisión junto a la planificación observada para poder preguntar de nuevo en otra jornada. Sonido y notificaciones del sistema se activan por elección del usuario. La reclamación de una entrega es local y precede a la emisión. La [matriz de impacto](V0.1.2_ACCEPTANCE.md) separa la aceptación anterior de las pruebas nuevas.
+## Regla permanente de aceptación acumulativa · CODEX-012
+
+Conservar los identificadores, las observaciones en filas correctas y las aprobaciones anteriores. Cada versión vincula los cambios con sus casos afectados y solicita revisión personal de modificaciones directas, incidencias y regresiones críticas. Ejecutar la suite automatizada completa y registrar por separado los resultados técnicos, la aceptación del propietario y la revisión del colaborador. Cada pendiente conserva su estado hasta decisión expresa. La [matriz de V0.1.3](V0.1.3_ACCEPTANCE.md) aplica esta regla.
+
+## CODEX-013 · decisiones aplicadas
+
+- Una lista general de pendientes informales ordenada por creación. Editar conserva la posición en el arreglo para desempatar marcas idénticas. Reabrir retira el cumplimiento vigente. La siguiente resolución registra su propio instante.
+- Notas usa texto plano, guardado explícito y categorías propias. Se reutilizan los diálogos, la papelera y las transacciones de la agenda para mantener una sola copia recuperable.
+- El cambio de versión a 4 impide que un cliente anterior escriba un estado incompleto. El diagnóstico expone fase y tipo de fallo sin revelar el contenido.
+- Se mantienen los carriles. La [variante compacta](DESIGN_SYSTEM.md#mejoras-visuales-futuras--horario-compacto) queda como propuesta.

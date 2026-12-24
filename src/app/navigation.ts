@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 
 export const sections = {
   dia: 'Mi día', actividades: 'Todas las actividades', calendario: 'Calendario',
-  proximas: 'Próximas', historial: 'Historial', papelera: 'Papelera',
+  lista:'Lista rápida', notas:'Notas',
+  proximas: 'Próximas', eventos:'Eventos', historial: 'Historial', papelera: 'Papelera',
   categorias: 'Categorías', avisos: 'Recordatorios', configuracion: 'Configuración',
 }
 export type Section = keyof typeof sections
