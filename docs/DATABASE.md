@@ -59,3 +59,7 @@ Al actualizar se validan current y recovery en la misma transacción. Las tres c
 La exportación JSON 4 incluye las tres colecciones, también sus elementos en papelera. La lectura del formato 4 exige su presencia y comprueba UUID y referencias de categoría. Se aceptan archivos 1 a 3. La restauración reemplaza el conjunto tras confirmación y conserva el anterior en recovery.
 
 Las entradas guardan createdAt, updatedAt y deletedAt en milisegundos desde la época Unix, con null para la eliminación ausente. completedAt usa la misma unidad. La zona y el reloj solo afectan a la presentación. referenceDate representa un día de calendario sin hora ni efecto sobre los plazos. Restaurar antes de 30 días elimina la marca de borrado sin reconstruir el objeto.
+
+## V0.2.0 · origen y persistencia
+
+Se conservan IndexedDB 4 y JSON 4. La aplicación instalada debe abrirse en el origen y perfil elegidos. La selección de inicio y la última sección se almacenan como preferencias de interfaz en localStorage. La caché contiene exclusivamente recursos públicos de la compilación. No existe copia en la nube. Ver [traslado y recuperación](INSTALLATION.md).

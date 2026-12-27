@@ -1,3 +1,4 @@
+import { usePwa } from './pwa'
 import { QuickList, Notes, EntryTrash } from '../features/entries/Entries'
 import { Bulk, TrashDetail } from '../features/activities/Bulk'
 import { Delivery } from '../features/reminders/Delivery'
@@ -50,6 +51,7 @@ export default function App() {
   const agenda = useAgenda()
   const { data, today, now, update, generate, busy } = agenda
   const section = useSection()
+  const pwa=usePwa()
   const [selected,setDate] = useState(()=>{
     try{return sessionStorage.getItem('agenda-day')??''}catch{return ''}
   })
@@ -135,7 +137,7 @@ export default function App() {
     <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-panel/65 px-3 py-6 lg:flex">
       <div className="px-2"><Brand /></div>
       <nav aria-label="Secciones" className="mt-8 grid gap-1 overflow-y-auto pb-2">{(Object.keys(sections) as Section[]).map(k=>nav(k))}</nav>
-      <div className="mt-auto border-t border-line px-2 pt-4 text-xs text-muted"><span className="mr-1.5 inline-block size-2 rounded-full bg-accent" />Agenda local · V0.1.4</div>
+      <div className="mt-auto border-t border-line px-2 pt-4 text-xs text-muted"><span className="mr-1.5 inline-block size-2 rounded-full bg-accent" />Agenda local · V{__AGENDA_VERSION__}</div>
     </aside>
     <header className="flex items-center justify-between gap-3 border-b border-line bg-panel px-4 py-3 lg:hidden">
       <Brand /><a href="#avisos" onClick={()=>navigate('avisos')} className="flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-muted" aria-label={`Recordatorios, ${pending.length} pendientes`}><Icon name="bell" />{pending.length>0 && <span>{pending.length}</span>}</a>
@@ -149,6 +151,9 @@ export default function App() {
           </div>
           {showDates && <DateBar date={date} today={today} select={setSelected} />}
         </header>
+        {(pwa.waiting || pwa.activated) && <p role="status" className="rounded-lg border border-accent/40 bg-panel p-3 text-sm">
+          {pwa.activated?'Nueva versión lista para abrir.':'Actualización disponible.'} Guarda tus cambios y abre Configuración → Instalación e inicio cuando quieras continuar.
+        </p>}
         {agenda.error && <div role="alert" className="rounded-lg border border-danger/50 bg-danger/10 p-3 text-sm text-danger">{agenda.error}
           {agenda.error.startsWith('Lectura') && <Button variant="secondary" onClick={()=>void agenda.load()}>Reintentar lectura</Button>}</div>}
         {agenda.notice && <div className="flex flex-wrap items-center gap-3 rounded-lg border border-accent/25 bg-accent/8 p-3 text-sm text-accent">

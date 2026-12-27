@@ -87,3 +87,9 @@ select.clock-period { flex:0 0 5.6rem; min-width:5.6rem; padding:0 .4rem; font-s
 .temporal-group legend { padding:0 .35rem; color:var(--color-accent); font-weight:600; }
 .temporal-group label { min-width:0; display:block; }
 .temporal-group p { color:var(--color-muted); font-size:.85rem; margin-bottom:.7rem; }
+@media (max-width: 1023px) {
+  #root {padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+  #contenido {padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+  nav[aria-label="Navegación móvil"] {padding-inline:max(.5rem,env(safe-area-inset-left)) max(.5rem,env(safe-area-inset-right))}
+  input,select,textarea {scroll-margin-block:5rem}
+}

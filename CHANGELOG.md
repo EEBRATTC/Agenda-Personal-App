@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## V0.2.0 · CODEX-014, revisión local
+
+PWA instalable con iconos propios, inicio configurable, caché de recursos, gestión manual de actualizaciones y guía para cambiar de origen. Se mantiene la agenda local y el formato 4. [Instalación](docs/INSTALLATION.md) · [Estado](docs/V0.2.0_STATUS.md)
+
 ## V0.1.4 · CODEX-013, revisión local
 
 Lista rápida con creación y cumplimiento, Notas con categorías independientes, papelera compartida y respaldo 4. Se agrupan los campos temporales, se aclaran los plazos, se admite la hora abreviada y se amplía el diagnóstico de IndexedDB. Sigue abierta la incidencia del perfil habitual de Brave. [Estado](docs/V0.1.4_STATUS.md) · [Aceptación](docs/V0.1.4_ACCEPTANCE.md)

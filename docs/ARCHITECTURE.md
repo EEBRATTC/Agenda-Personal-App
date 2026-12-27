@@ -58,3 +58,7 @@ Bulk conserva las actividades observadas al seleccionarlas. applyBatch vuelve a 
 - En src/domain/entries.ts, saveQuick y resolveQuick gestionan la lista. saveNote valida texto y asigna la categoría dentro de la misma operación. changeEntry controla papelera, restauración y eliminación. Las vistas de agenda siguen consultando activities.
 - La acción de escritura lee la versión vigente dentro de una transacción de IndexedDB. Si otra pestaña ya cambió la entidad, se rechaza la edición antigua. El mecanismo existente de actualización entre pestañas propaga datos sin cambiar la ruta.
 - ClockField conserva la escritura parcial local y normaliza la hora mediante normalizeHour. Las reglas del plazo (dueState) y del fin previsto (planEnded) se evalúan de forma independiente.
+
+## V0.2.0 · ejecución instalada
+
+El [complemento de compilación](PWA.md) crea el trabajador desde una lista cerrada de recursos. src/app/pwa.ts mantiene las señales de instalación y actualización fuera del ciclo de montaje de React. Installation.tsx las presenta en Configuración. navigation.ts lee la sección de inicio si falta un fragmento explícito. Las vistas y filtros siguen siendo independientes entre pestañas. El trabajador no abre la base de datos ni procesa avisos.

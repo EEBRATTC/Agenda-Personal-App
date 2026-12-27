@@ -6,12 +6,16 @@ La [Guía Maestra](MASTER_GUIDE.md) conserva los requisitos y las etapas aprobad
 | --- | --- |
 | V0.0 | Entorno, repositorio, base web, arquitectura y sistema visual turquesa. |
 | V0.1 | Agenda local, planificación, avisos dentro de la aplicación, tiempo, respaldo y verificación con datos aislados. |
-| V0.2 | Evaluar migración del esquema local, cuentas, aislamiento, sincronización y permisos. |
+| V0.2.0 | PWA local instalable, datos por origen, apertura sin conexión y actualización segura. |
 | V0.3 a V1.0 | Mantener la secuencia y las decisiones de la Guía Maestra. Los avances de V0.1 adelantan partes del calendario, avisos internos y tiempo previstas para versiones posteriores. |
 
 ## Incremento local V0.1.1
 
 CODEX-010 adelanta las rutinas diarias y la vista minimalista, y amplía las actividades y sus recordatorios. La colaboración queda en diseño documental. Consultar el [estado de V0.1.1](V0.1.1_STATUS.md) y la [lista de aceptación](V0.1.1_ACCEPTANCE.md) antes de planear la siguiente versión.
+
+## Alcance vigente por CODEX-014
+
+[La entrega V0.2.0](V0.2.0_STATUS.md) adelanta instalación y operación sin conexión con escritura local. La conexión a servicios de cuentas y sincronización se aplaza sin asignar una nueva versión. Ver [aceptación personal dirigida](V0.2.0_ACCEPTANCE.md).
 
 ## Incremento local V0.1.2
 

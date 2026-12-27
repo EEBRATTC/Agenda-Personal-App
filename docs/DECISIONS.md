@@ -69,3 +69,7 @@ Conservar los identificadores, las observaciones en filas correctas y las aproba
 - Notas usa texto plano, guardado explícito y categorías propias. Se reutilizan los diálogos, la papelera y las transacciones de la agenda para mantener una sola copia recuperable.
 - El cambio de versión a 4 impide que un cliente anterior escriba un estado incompleto. El diagnóstico expone fase y tipo de fallo sin revelar el contenido.
 - Se mantienen los carriles. La [variante compacta](DESIGN_SYSTEM.md#mejoras-visuales-futuras--horario-compacto) queda como propuesta.
+
+## CODEX-014 · PWA local
+
+Por autorización expresa se aplaza el calendario conectado de D-005. V0.2.0 conserva lectura y escritura locales. Se adopta un complemento pequeño de Vite sin dependencias nuevas, con caché versionada y actualización sin recarga automática. El origen de prueba es 127.0.0.1:4173. El inicio con Windows queda bajo control del propietario en Edge. La [evaluación de alternativas](PWA.md) mantiene las integraciones nativas fuera del alcance.

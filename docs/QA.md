@@ -125,3 +125,17 @@ Se ejecutan los mismos 37 escenarios en ambos modos, 35 con Edge y dos con Brave
 [Dominio](../tests/v014.test.ts) cubre horario y plazo, normalización, orden con empates, reapertura, edición concurrente, referencias de categoría, caducidad y compatibilidad JSON. [Navegador](../tests/browser/v014.spec.ts) cubre fechas de creación y cumplimiento, pestañas, edición, filtros, foco, papelera, exportación, recuperación, abreviaturas en formularios, tiempos y avisos, migración 3 a 4 y rechazo de keyPath incompatible. Los escenarios anteriores conservan la comprobación de bloqueos, abortos, rutinas, tiempos y navegación.
 
 Se capturaron las tres superficies a 360, 390, 768 y 1280 px y se comprobaron los anchos de página o formulario. Contraste calculado sobre el panel #161a23 para texto secundario #a6b0c3 de 7,98 a 1 y turquesa #2DD4BF de 9,35 a 1. Esta comprobación puntual y la emulación no sustituyen una auditoría de accesibilidad ni la prueba en dispositivo físico. [Revisión dirigida](V0.1.4_ACCEPTANCE.md).
+
+## CODEX-014 · consolidación y PWA
+
+Antes del commit pasaron typecheck, lint, build, 48 pruebas de dominio y 37 escenarios en cada entorno. Para V0.2.0 pasaron npm run typecheck, npm run lint, npm run build, npm test (48/48), npm run test:e2e (38/38) y el mismo comando con AGENDA_PREVIEW=1 (38/38). En una corrida intermedia se agotó la espera de la casilla de subtarea después de cambiar la configuración de Vite durante la ejecución. Sin cambios en esa prueba ni en su límite, las dos corridas completas finales pasaron. No se determinó la causa.
+
+La [suite específica](../tests/offline/agenda.pw.ts) se ejecutó con npm run test:offline tras compilar. Pasaron tres de tres, también al repetirla con las suites generales cerradas.
+
+1. Traslado de Vite de ensayo (4285) a previsualización (4286). Manifiesto sin errores críticos ni objeciones de instalabilidad informadas por Edge, cuatro PNG con dimensiones correctas, recursos permitidos, respaldo completo con UUID conservados, recarga sin red y arranque en frío tras cerrar el perfil y ambos servidores. Se comprobó el fallo de conexión de ambos puertos, respuesta desde el trabajador para documento, estilos y código, edición, restauración y una sola entrega interna entre dos ventanas. Se probaron anchos móviles y altura reducida.
+2. Fallo al consultar una actualización sin servidor y recuperación con una compilación de ensayo distinta. Se conserva la nota abierta y se impide activar con otra ventana o una zona horaria sin guardar. Se comprueban los registros, cronómetro, datos y limpieza selectiva de cachés.
+3. Aviso interno sin red en Edge automatizado con estado de ventana minimizada comprobado por el protocolo del navegador. Se usó un vencimiento ya producido. No demuestra precisión de alarmas prolongadas ni audibilidad física.
+
+Además, se sirvió la compilación con los argumentos de npm run agenda en 127.0.0.1:4173. Tras cerrar el perfil temporal, detener ese servidor y comprobar que el puerto no respondía, se reabrió Edge con red desactivada. La respuesta de Mi día procedió del Service Worker. El Vite preexistente en 5173 no se detuvo y no intervino en esta carga. Ningún ensayo instaló la PWA en Windows.
+
+Comprobaciones personales y limitaciones en [V0.2.0_ACCEPTANCE.md](V0.2.0_ACCEPTANCE.md).

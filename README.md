@@ -1,8 +1,12 @@
 # Agenda Eduardo
 
-Agenda personal en español para organizar el día, planificar actividades y registrar el tiempo. La V0.1.4 incorpora Lista rápida y Notas. La aplicación funciona en el navegador con datos locales y un tema oscuro turquesa.
+Agenda personal en español para organizar el día, planificar actividades y registrar el tiempo. V0.2.0 permite instalar la agenda y usarla sin conexión después de prepararla. La aplicación funciona en el navegador con datos locales y un tema oscuro turquesa.
 
-## Ejecutar en Windows
+## Uso cotidiano en Windows
+
+Antes de cambiar de dirección, exporta en el perfil donde ves tus datos. Sigue la [guía de instalación](docs/INSTALLATION.md) para preparar la compilación con `npm run build`, servirla con `npm run agenda` y abrirla en http://127.0.0.1:4173/. El puerto de desarrollo usa almacenamiento independiente. Consulta [uso sin conexión](docs/OFFLINE.md), [estado](docs/V0.2.0_STATUS.md) y [aceptación](docs/V0.2.0_ACCEPTANCE.md).
+
+## Desarrollo en Windows
 
 Con Node.js 24.16.0 y npm 11.13.0, abre PowerShell en la carpeta del proyecto.
 

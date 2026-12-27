@@ -1,3 +1,4 @@
+import Installation from './Installation'
 import ClockField from '../../shared/components/ClockField'
 import { ChannelSettings } from '../reminders/Delivery'
 import { useState, type FormEvent } from 'react'
@@ -68,6 +69,7 @@ export default function Settings({data,agenda}: {data:AgendaData;agenda:Agenda})
   }
 
   return <div className="space-y-4">
+    <Installation busy={agenda.busy} dirty={zone!==data.preferences.zone || Boolean(backup)}/>
     <section className={card}>
       <h2 className="font-semibold">Jornada y visualización</h2>
       <div className="grid gap-3 sm:grid-cols-2">

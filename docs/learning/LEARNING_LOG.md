@@ -135,3 +135,13 @@ Un UUID identifica el elemento aunque cambie su título. Dos altas pueden compar
 Un instante sirve para ordenar y se presenta en la zona elegida mediante Intl.DateTimeFormat. Una fecha de referencia, en cambio, conserva el día elegido incluso si se cambia de zona.
 
 En IndexedDB, una transacción de actualización agrupa la conversión de agenda y recuperación. Si falla una de las dos, el navegador revierte ambas. Las pruebas de tests/browser/v014.spec.ts crean bases ficticias para observar este comportamiento sin tocar el perfil habitual.
+
+## V0.2.0 · una agenda que abre sin servidor
+
+Una PWA es una web que puede integrarse con el sistema como aplicación. El manifest describe nombre, iconos, dirección de entrada y modo de ventana. El navegador ofrece instalarla si lo admite. Edge y Windows gestionan el menú Inicio y el arranque al iniciar sesión.
+
+En desarrollo Vite sirve módulos que cambian al editar. En producción genera archivos estáticos. El Service Worker es un programa que el navegador activa ante ciertos eventos. Guarda los recursos de la compilación en Cache Storage y puede responder sin contactar al servidor. IndexedDB contiene las actividades y notas. Cambiar la interfaz no exige sustituir esos datos.
+
+Al compilar otra versión, los cambios en los archivos identifican una nueva caché. El trabajador la prepara antes de activarse. El usuario guarda sus formularios, activa la actualización y confirma la recarga. El navegador también puede hacer el relevo al cerrar la última ventana.
+
+Ejercicio seguro en un perfil ficticio. Con las herramientas de Edge, consulta Aplicación → Service Workers, Cache Storage e IndexedDB. Compara las rutas de los recursos con los almacenes de datos. Detén el servidor de ensayo y abre de nuevo la misma dirección. La caché permite responder a la navegación. No mantiene un temporizador permanente ni sincroniza otro equipo.

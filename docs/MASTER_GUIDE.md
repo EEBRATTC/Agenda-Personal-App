@@ -1,10 +1,12 @@
 # Agenda Eduardo — Guía Maestra V1.0
 
 **Fecha:** 16 de diciembre de 2026  
-**Estado:** implementación local V0.1.2, sujeta a revisión técnica\
+**Estado:** implementación local V0.2.0, sujeta a revisión técnica\
 **Nombre técnico provisional:** `agenda-eduardo`  
 **Propietario del producto:** Eduardo  
-**Último hito aprobado:** CODEX-004, sistema de diseño oscuro con acento turquesa.
+**Revisión personal más reciente:** V014-02 a V014-08 aprobados. V014-01 y V014-09 pendientes.
+
+> **Actualización de alcance por CODEX-014.** Para V0.2.0 prevalece la [PWA local](PWA.md) con lectura y escritura sin conexión. El plan de versiones original que figura a continuación es histórico en cuanto a fechas de nube, RF-066, RN-009 y modalidad de solo lectura. La autenticación y la persistencia central requieren una autorización posterior. IndexedDB sigue siendo la fuente de datos.
 
 ## 1. Visión y alcance
 

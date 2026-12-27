@@ -73,3 +73,7 @@ Ambos módulos usan Papelera durante 30 días. Al restaurar se conserva la ident
 ### Diagnóstico en Brave
 
 Si aparece un error, anota fase, tipo, versiones de esquema, hora, versión de Brave, número de pestañas y origen (protocolo, host y puerto). Cierra otras pestañas de la agenda y pulsa Reintentar. Anota el segundo resultado. Si persiste, conserva el perfil y la base. Evita borrar almacenamiento o importar encima. Si sabes usar las herramientas del navegador, consulta únicamente versión y nombres de almacenes en Aplicación → IndexedDB. Comparte el diagnóstico sin valores, nombres personales ni respaldos.
+
+## V0.2.0 · uso diario
+
+Consulta la [guía de instalación y traslado](INSTALLATION.md) antes de cambiar de puerto. En Configuración → Instalación e inicio puedes elegir una de cinco secciones o la última utilizada. La dirección directa a una sección tiene prioridad. Comprueba Disponible sin conexión antes de detener la previsualización. Guarda los borradores antes de actualizar. Revisa las [limitaciones de los avisos y el almacenamiento](OFFLINE.md).
