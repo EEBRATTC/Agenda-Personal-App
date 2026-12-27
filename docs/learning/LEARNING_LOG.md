@@ -111,3 +111,37 @@ Ejercicio reversible. En un perfil temporal, crea una tarea con fecha límite, c
 `tests/domain.test.ts` comprueba reglas con fechas fijas. Los escenarios de `tests/browser` verifican integración con formularios, persistencia y varias pestañas. Los enlaces hash identifican la vista sin cambiar el origen de IndexedDB. `git log --oneline` muestra los puntos de recuperación y `git diff 6669cf4` permite estudiar la evolución desde el sistema de diseño.
 
 Ejercicio reversible. Ejecuta `npm test` y estudia el caso de medianoche. Cambia la fecha en una copia del caso, predice el resultado y restaura la prueba tras comprobarlo.
+
+## CODEX-010 · Un mismo registro en varias fechas
+
+Una tarea planificada el lunes y completada el miércoles conserva su UUID. La vista del lunes consulta la planificación y la del miércoles el instante de cierre convertido a la zona elegida. El progreso usa la primera consulta. Una rutina añade una segunda identidad, serie y fecha original, para distinguir sus ocurrencias aunque se reprograme una.
+
+Una actualización de versión de IndexedDB agrupa la conversión de las claves current y recovery. Si una de las dos es inválida, se aborta toda la transacción. Para experimentar, importa una agenda ficticia en un perfil separado, cambia el modo y restaura la copia anterior.
+
+## CODEX-011 · Tiempo civil, duración y concurrencia
+
+Una hora de reloj sola no establece qué ocurre primero entre 23:50 y 00:51. La fecha explícita del fin permite comparar dos instantes en la zona de la agenda. El mismo principio reparte los segundos trabajados al cruzar medianoche. Dos pestañas que ven un aviso vencido deben acordar quién lo presenta: la transacción lee y escribe su marca antes de que la pestaña ganadora intente la señal. La confirmación del usuario es una operación posterior e independiente.
+## CODEX-012 · V0.1.3
+
+- Un intervalo de 17 a 19 libera su columna a las 19 en punto. Para experimentar, cambiar el inicio de la siguiente tarea a las 18:59 en un perfil ficticio y comparar el número de carriles.
+- Un único registro de 75 segundos desde las 23:59 intersecta dos días. El tramo de cada fecha va desde el mayor de los inicios hasta el menor de los finales.
+- El resultado de una petición individual de IndexedDB puede llegar antes de que la transacción termine. Esperar el evento complete permite confirmar el conjunto. Un aborto puede cancelar otras peticiones. Conservar el primer diagnóstico ayuda a distinguir el origen del fallo.
+- La validación puede reconstruir objetos en otro orden. En una comprobación basada en JSON serializado, reordenar propiedades puede parecer una edición concurrente.
+
+## V0.1.4 · identidad, orden y consistencia
+
+Un UUID identifica el elemento aunque cambie su título. Dos altas pueden compartir el mismo milisegundo. chronological filtra en una copia y aplica ordenación estable por createdAt. Si hay empate, conserva el orden de inserción. Al restaurar se quita deletedAt en la misma posición. El ejemplo reproducible está en tests/v014.test.ts.
+
+Un instante sirve para ordenar y se presenta en la zona elegida mediante Intl.DateTimeFormat. Una fecha de referencia, en cambio, conserva el día elegido incluso si se cambia de zona.
+
+En IndexedDB, una transacción de actualización agrupa la conversión de agenda y recuperación. Si falla una de las dos, el navegador revierte ambas. Las pruebas de tests/browser/v014.spec.ts crean bases ficticias para observar este comportamiento sin tocar el perfil habitual.
+
+## V0.2.0 · una agenda que abre sin servidor
+
+Una PWA es una web que puede integrarse con el sistema como aplicación. El manifest describe nombre, iconos, dirección de entrada y modo de ventana. El navegador ofrece instalarla si lo admite. Edge y Windows gestionan el menú Inicio y el arranque al iniciar sesión.
+
+En desarrollo Vite sirve módulos que cambian al editar. En producción genera archivos estáticos. El Service Worker es un programa que el navegador activa ante ciertos eventos. Guarda los recursos de la compilación en Cache Storage y puede responder sin contactar al servidor. IndexedDB contiene las actividades y notas. Cambiar la interfaz no exige sustituir esos datos.
+
+Al compilar otra versión, los cambios en los archivos identifican una nueva caché. El trabajador la prepara antes de activarse. El usuario guarda sus formularios, activa la actualización y confirma la recarga. El navegador también puede hacer el relevo al cerrar la última ventana.
+
+Ejercicio seguro en un perfil ficticio. Con las herramientas de Edge, consulta Aplicación → Service Workers, Cache Storage e IndexedDB. Compara las rutas de los recursos con los almacenes de datos. Detén el servidor de ensayo y abre de nuevo la misma dirección. La caché permite responder a la navegación. No mantiene un temporizador permanente ni sincroniza otro equipo.

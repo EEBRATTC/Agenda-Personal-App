@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { IndexedAgenda, type Change } from '../data/repository'
 import { maintain } from '../domain/activities'
+import { materialize } from '../domain/routines'
 import { localDate } from '../domain/dates'
 import type { AgendaData } from '../domain/model'
 
 const repository = new IndexedAgenda()
+const claimNotices=(now:number)=>repository.claimNotices(now)
 
 export function useAgenda() {
   const [data, setData] = useState<AgendaData>()
@@ -19,8 +21,8 @@ export function useAgenda() {
   const timerRunning = Boolean(data?.timer)
 
   const load = useCallback(async () => {
-    try { setData(await repository.read()) }
-    catch { setError('No pudimos abrir la base de datos local. Comprueba el almacenamiento del navegador.') }
+    try { setData(await repository.read());setError('') }
+    catch (err) { setError(err instanceof Error ? err.message : 'Revisa el almacenamiento y recarga la agenda.') }
   }, [])
 
   const update = useCallback(async <T,>(change: Change<T>, message = '') => {
@@ -53,8 +55,8 @@ export function useAgenda() {
       const current = ++generation
       void repository.read().then(next => {
         if (mounted && current === generation && !pending.current) setData(next)
-      }).catch(() => {
-        if (mounted) setError('No pudimos leer la agenda local.')
+      }).catch((err:unknown) => {
+        if (mounted) setError(err instanceof Error ? err.message : 'Cierra las pestañas antiguas y recarga la agenda.')
       })
     }
     connection.onmessage = refresh
@@ -88,7 +90,18 @@ export function useAgenda() {
     return () => { cancelled = true }
   }, [today, missed])
 
-  async function restore(next: AgendaData) {
+  const generate=useCallback(async (from:string,to:string)=>{
+    try {
+      const {data:next,result:added}=await repository.update(current=>{
+        const count=current.activities.length
+        materialize(current,from,to,Date.now())
+        return current.activities.length!==count
+      })
+      if(added){if(!pending.current)setData(next);channel.current?.postMessage('changed')}
+    } catch {setError('No pudimos cargar las rutinas de este intervalo. Recarga la agenda.')}
+  },[])
+
+  async function restore(next: AgendaData, expected?:AgendaData) {
     if (pending.current) return false
     pending.current = true
     setBusy(true)
@@ -96,12 +109,12 @@ export function useAgenda() {
     try {
       const imported = structuredClone(next)
       maintain(imported, Date.now())
-      setData(await repository.restore(imported))
+      setData(await repository.restore(imported,expected))
       channel.current?.postMessage('changed')
       setNotice('Respaldo restaurado. Puedes descargar la copia anterior desde Configuración.')
       return true
-    } catch {
-      setError('No pudimos restaurar el respaldo. Se conservaron los datos anteriores.')
+    } catch (err) {
+      setError(err instanceof Error?err.message:'No pudimos restaurar el respaldo. Se conservaron los datos anteriores.')
       return false
     } finally {
       pending.current = false
@@ -109,8 +122,8 @@ export function useAgenda() {
     }
   }
 
-  return { data, now, today, notice, error, busy, update, restore, load, recovery: () => repository.recovery() }
+  return { data, now, claimNotices, today, notice, error, busy, update, generate, restore, load, recovery: () => repository.recovery() }
 }
 
 export type Agenda = ReturnType<typeof useAgenda>
-export type Actions = Pick<Agenda, 'update' | 'busy'>
+export type Actions = Pick<Agenda, 'update' | 'busy' | 'error'>

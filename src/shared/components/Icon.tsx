@@ -1,4 +1,6 @@
 const paths = {
+  list:'M3 6l1 1 2-2m3 1h12M3 12l1 1 2-2m3 1h12M3 18l1 1 2-2m3 1h12',
+  note:'M5 3h14v12l-6 6H5ZM13 21v-6h6M9 8h6m-6 4h3',
   agenda: 'M7 3v4m10-4v4M3 10h18M6 5h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3ZM9 15l2 2 4-4',
   moon: 'M21 13a9 9 0 0 1-10-10A9 9 0 1 0 21 13Z',
   reset: 'M3 11a9 9 0 1 1 2 7M3 4v7h7',

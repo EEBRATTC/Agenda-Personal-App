@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Agenda Eduardo",
+  "short_name": "Agenda",
+  "description": "Planifica tu día, registra tiempo y guarda notas en este dispositivo.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f1117",
+  "theme_color": "#0f1117",
+  "icons": [
+    {"src":"/agenda-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/agenda-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"/agenda-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

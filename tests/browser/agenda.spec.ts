@@ -53,7 +53,7 @@ test('creación rápida, vistas coherentes, edición, historial, filtros y persi
   await page.close()
   const second=await context.newPage()
   await loginless(second,'#dia')
-  await expect(second.getByRole('button',{name:'Prioridad',exact:true})).toHaveAttribute('aria-pressed','true')
+  await expect(second.getByRole('button',{name:'Lista',exact:true})).toHaveAttribute('aria-pressed','true')
   await expect(main(second).getByRole('button',{name:'Revisar borrador nuevo'})).toBeVisible()
 })
 
@@ -106,7 +106,7 @@ test('eventos simultáneos, reprogramación y confirmación del borrado definiti
     await page.getByRole('button',{name:'Formulario completo'}).click()
     await modal.getByLabel('Título',{exact:true}).fill(title)
     await modal.getByLabel('Tipo',{exact:true}).selectOption('event')
-    await modal.getByLabel('Hora de inicio').fill('10:00')
+    await modal.getByLabel('Hora de inicio',{exact:true}).fill('10:00')
     await modal.getByLabel('Hora de fin').fill('11:00')
     await modal.getByLabel('Fecha límite').fill('2030-08-31')
   }
@@ -148,7 +148,7 @@ test('recordatorios vencidos, categorías y respaldo validado',async({page})=>{
   await modal.getByLabel('Título',{exact:true}).fill('Actividad con aviso')
   await modal.getByLabel('Categoría',{exact:true}).selectOption({label:'Estudio de prueba'})
   await modal.getByLabel('Fecha planificada').fill('2020-01-02')
-  await modal.getByLabel('Hora de inicio').fill('09:00')
+  await modal.getByLabel('Hora de inicio',{exact:true}).fill('09:00')
   await modal.getByRole('button',{name:'Añadir recordatorio'}).click()
   await modal.getByLabel('Importante',{exact:true}).check()
   await modal.getByRole('button',{name:'Guardar actividad'}).click()
@@ -159,7 +159,7 @@ test('recordatorios vencidos, categorías y respaldo validado',async({page})=>{
   await expect(main(page).getByText('Importante · Confirmado')).toBeVisible()
   await loginless(page,'#actividades')
   await main(page).getByRole('button',{name:'Actividad con aviso'}).click()
-  await modal.getByLabel('Hora de inicio').fill('09:01')
+  await modal.getByLabel('Hora de inicio',{exact:true}).fill('09:01')
   await modal.getByRole('button',{name:'Guardar actividad'}).click()
   await expect(modal).toHaveCount(0)
   await loginless(page,'#avisos')
@@ -185,6 +185,7 @@ test('recordatorios vencidos, categorías y respaldo validado',async({page})=>{
 })
 
 test('IndexedDB conserva datos tras cerrar y volver a iniciar el navegador',async({baseURL},info)=>{
+  test.setTimeout(90000) // Dos arranques completos de Edge con el mismo perfil temporal.
   const profile=info.outputPath('edge-temporal')
   const options={channel:'msedge',baseURL}
   const first=await chromium.launchPersistentContext(profile,options)
@@ -215,11 +216,11 @@ test('calendario y teclado conservan el borrador hasta confirmar descarte',async
   await expect(modal.getByLabel('Título',{exact:true})).toBeFocused()
   await modal.getByLabel('Título',{exact:true}).fill('Borrador')
   await page.keyboard.press('Escape')
-  await expect(modal.getByText('¿Descartar los cambios sin guardar?')).toBeVisible()
-  await modal.getByRole('button',{name:'Continuar edición'}).click()
+  await expect(page.getByRole('alertdialog').getByText('¿Descartar los cambios sin guardar?')).toBeVisible()
+  await page.getByRole('alertdialog').getByRole('button',{name:'Continuar edición'}).click()
   await expect(modal.getByLabel('Título',{exact:true})).toHaveValue('Borrador')
   await page.keyboard.press('Escape')
-  await modal.getByRole('button',{name:'Descartar cambios'}).click()
+  await page.getByRole('alertdialog').getByRole('button',{name:'Descartar cambios'}).click()
   await expect(modal).toHaveCount(0)
   await expect(page.getByRole('button',{name:'Formulario completo'})).toBeFocused()
 })
@@ -250,7 +251,7 @@ test('sin errores de consola ni desplazamiento horizontal en seis tamaños',asyn
   await quick(page,'Ordenar documentación')
   await main(page).getByRole('button',{name:'Preparar el plan semanal'}).click()
   const modal=page.getByRole('dialog')
-  await modal.getByLabel('Hora de inicio').fill('09:30')
+  await modal.getByLabel('Hora de inicio',{exact:true}).fill('09:30')
   await modal.getByLabel('Hora de fin').fill('10:15')
   await modal.getByLabel('Prioridad',{exact:true}).selectOption('high')
   await modal.getByRole('button',{name:'Guardar actividad'}).click()

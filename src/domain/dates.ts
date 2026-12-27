@@ -58,3 +58,14 @@ export function duration(ms: number) {
   const mins = Math.floor(seconds / 60)
   return `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2,'0')}:${String(seconds % 60).padStart(2,'0')}`
 }
+
+export function normalizeHour(input:string,clock:'12'|'24',period:'am'|'pm') {
+  const parts=/^(\d{1,2})(?::([0-5]\d))?$/.exec(input)
+  if(!parts)return null
+  let hour=Number(parts[1])
+  if(clock==='12'){
+    if(hour<1 || hour>12)return null
+    hour=hour%12+(period==='pm'?12:0)
+  }else if(hour>23)return null
+  return String(hour).padStart(2,'0')+':'+(parts[2]??'00')
+}

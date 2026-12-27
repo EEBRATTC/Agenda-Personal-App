@@ -1,5 +1,11 @@
-import { addDays, atTime, dayMs, localDate, minute } from './dates'
+import { retention } from './entries'
+import { addDays, atTime, dayMs, localDate } from './dates'
 import { draftSchema, type Activity, type AgendaData, type Draft, type Status } from './model'
+
+import { interval, occupies, shiftedEnd } from './intervals'
+import { manualMs } from './timeRecords'
+import { planIssue } from './planning'
+import { noticeTime } from './noticeTime'
 
 export const trashDays = 30
 export const active = (a: Activity) => a.deletedAt === null
@@ -12,27 +18,35 @@ export function getActivity(data: AgendaData, id: string) {
   return activity
 }
 
-export function saveActivity(data: AgendaData, draft: Draft, now: number, id?: string, expected?: Activity) {
+export function saveActivity(data: AgendaData, draft: Draft, now: number, id?: string, expected?: Activity, confirmed = false) {
   const parsed = draftSchema.safeParse(draft)
   if (!parsed.success) throw new Error(!draft.title.trim() ? 'Escribe un título.' : parsed.error.issues[0].message)
   const previous = id ? getActivity(data, id) : undefined
   if (previous && !active(previous)) throw new Error('La actividad se encuentra en la papelera.')
   if (previous && expected && JSON.stringify(previous) !== JSON.stringify(expected)) throw new Error('La actividad cambió en otra pestaña. Cierra y vuelve a abrir el formulario.')
   if (draft.categoryId && !data.categories.some(c => c.id === draft.categoryId)) throw new Error('La categoría ya no existe.')
-  if (previous && draft.status !== 'running' && data.timer?.activityId === id) stopTimer(data, now, false)
-  const sameTime = previous?.plannedDate === draft.plannedDate && previous?.startTime === draft.startTime
+  const issue = planIssue(draft,previous,now,data.preferences.zone)
+  if (issue && !(confirmed && issue.confirm)) throw new Error(issue.message)
   const reminders = parsed.data.reminders.map(r => {
-    const existing = sameTime && previous?.reminders.find(old => old.id === r.id && old.offset === r.offset)
-    return { ...r, snoozedUntil: existing ? existing.snoozedUntil : null, confirmedAt: existing ? existing.confirmedAt : null }
+    const old = previous?.reminders.find(other=>other.id===r.id)
+    const referenceTime = r.reference==='deadline' ? r.referenceTime : r.referenceTime ?? (old ? '09:00' : data.preferences.reminderTime)
+    const next = {...r, referenceTime}
+    const existing = previous && old && (old.reference??'start')===(r.reference??'start') &&
+      old.offset===r.offset && noticeTime(previous,old,data.preferences.zone)===noticeTime(draft,next,data.preferences.zone) ? old : undefined
+    return { ...next, snoozedUntil: existing ? existing.snoozedUntil : null, confirmedAt: existing ? existing.confirmedAt : null }
   })
   const activity: Activity = {
-    ...parsed.data, reminders, id: previous?.id ?? crypto.randomUUID(),
+    ...previous, ...parsed.data, reminders, id: previous?.id ?? crypto.randomUUID(),
     createdAt: previous?.createdAt ?? now, updatedAt: now, deletedAt: null, time: previous?.time ?? [],
-    completedAt: draft.status === 'done' ? previous?.completedAt ?? now : null,
-    cancelledAt: draft.status === 'cancelled' ? previous?.cancelledAt ?? now : null,
+    status:previous?.status??'pending', completedAt:previous?.completedAt??null, cancelledAt:previous?.cancelledAt??null,
+  }
+  if (activity.type!=='task') delete activity.blockId
+  if (previous?.type==='block' && activity.type!=='block') {
+    for (const task of data.activities) if(task.blockId===activity.id) delete task.blockId
   }
   if (previous) data.activities[data.activities.indexOf(previous)] = activity
   else data.activities.push(activity)
+  changeStatus(data,activity.id,draft.status,now)
   return activity
 }
 
@@ -56,10 +70,17 @@ export function duplicate(data: AgendaData, id: string, now: number) {
   }, now)
 }
 
-export function replan(activity: Activity, date: string, now: number) {
+export function replan(activity: Activity, date: string, now: number, zone='America/Bogota', confirmed=false) {
+  const endDate=shiftedEnd(activity,date)
+  const issue=planIssue({...activity,plannedDate:date,endDate},activity,now,zone)
+  if(issue && !(confirmed && issue.confirm)) throw new Error(issue.message)
+  if(date===activity.plannedDate) return
+  activity.endDate=endDate
+  delete activity.reviewed
   activity.plannedDate = date
   activity.updatedAt = now
   for (const r of activity.reminders) {
+    if (r.reference==='deadline') continue
     r.snoozedUntil = null
     r.confirmedAt = null
   }
@@ -68,7 +89,7 @@ export function replan(activity: Activity, date: string, now: number) {
 export function trash(data: AgendaData, id: string, now: number) {
   const a = getActivity(data, id)
   if (!active(a)) return
-  if (data.timer?.activityId === id) stopTimer(data, now)
+  if (data.timer?.activityId === id) stopTimer(data, now, false)
   a.deletedAt = now
   a.updatedAt = now
 }
@@ -80,12 +101,36 @@ export function restoreActivity(data: AgendaData, id: string, now: number) {
   a.updatedAt = now
 }
 
+export function planEnded(a:Activity, now:number, zone:string) {
+  return Boolean(a.endTime && (interval(a,zone)?.end ?? Infinity)<=now)
+}
+
+export const needsReview=(a:Activity,today:string,now=0,zone='America/Bogota')=>open(a) && !a.seriesId && a.plannedDate && a.plannedDate<today &&
+  (!occupies(a,today) || planEnded(a,now,zone)) && !(a.reviewed?.day===today && a.reviewed.plan===a.plannedDate)
+
+export function canMoveToToday(a: Activity, today: string, now: number, zone: string) {
+  if (!open(a) || a.seriesId || !a.plannedDate || a.plannedDate>=today || occupies(a,today) || (a.endDate && a.endDate>today)) return false
+  const limit=deadline(a,zone)
+  const proposed = {...a, plannedDate: today, endDate: shiftedEnd(a, today)}
+  return (limit===null || limit>now) && !planIssue(proposed,a,now,zone)
+}
+
 export function maintain(data: AgendaData, now: number) {
   const today = localDate(now, data.preferences.zone)
   for (const a of data.activities) {
-    if (data.preferences.missed === 'move' && open(a) && a.plannedDate && a.plannedDate < today) replan(a, today, now)
+    if (data.preferences.missed === 'move' && canMoveToToday(a,today,now,data.preferences.zone)) replan(a, today, now,data.preferences.zone)
   }
-  data.activities = data.activities.filter(a => active(a) || expiresAt(a) > now)
+  data.quickItems=data.quickItems.filter(item=>item.deletedAt===null || item.deletedAt+retention>now)
+  data.notes=data.notes.filter(item=>item.deletedAt===null || item.deletedAt+retention>now)
+  for (const a of [...data.activities]) if (!active(a) && expiresAt(a)<=now) purge(data,a)
+}
+
+export function purge(data:AgendaData, item:Activity) {
+  if (active(item)) throw new Error('Envía la actividad a la papelera primero.')
+  const series=data.series.find(s=>s.id===item.seriesId)
+  if(series && item.originalDate && !series.skipped.includes(item.originalDate)) series.skipped.push(item.originalDate)
+  for(const task of data.activities) if(task.blockId===item.id) delete task.blockId
+  data.activities=data.activities.filter(a=>a.id!==item.id)
 }
 
 export function stopTimer(data: AgendaData, now: number, pause = true) {
@@ -125,21 +170,15 @@ export function timeFor(data: AgendaData, a: Activity, now: number, date?: strin
   const to = date ? atTime(addDays(date, 1), '00:00', zone) : Infinity
   const interval = (start: number, end: number) => Math.max(0, Math.min(end, to) - Math.max(start, from))
   return a.time.reduce((sum, t) => sum + (t.kind === 'timer' ? interval(t.start,t.end)
-    : !date || date === t.day ? t.minutes * minute : 0), 0)
+    : t.start!==undefined ? interval(t.start,t.start+manualMs(t)) : !date || date === t.day ? manualMs(t) : 0), 0)
     + (data.timer?.activityId === a.id ? interval(data.timer.start, now) : 0)
 }
 
-export function overlaps(draft: Draft, other: Activity) {
-  if (!open(other) || !draft.plannedDate || draft.plannedDate !== other.plannedDate
-    || draft.type === 'task' || other.type === 'task') return false
-  if (draft.allDay || other.allDay) return true
-  if (!draft.startTime || !other.startTime) return false
-  const end = draft.endTime
-  const otherEnd = other.endTime
-  if (!end && !otherEnd) return draft.startTime === other.startTime
-  if (!end) return draft.startTime >= other.startTime && draft.startTime < otherEnd!
-  if (!otherEnd) return other.startTime >= draft.startTime && other.startTime < end
-  return draft.startTime < otherEnd && other.startTime < end
+export function overlaps(draft: Draft, other: Activity, zone='America/Bogota') {
+  if(!open(other))return false
+  const a=interval(draft,zone), b=interval(other,zone)
+  if(!a || !b)return false
+  return a.start<Math.max(b.end,b.start+1) && b.start<Math.max(a.end,a.start+1)
 }
 
 export function deadline(a: Activity, zone: string) {
@@ -148,11 +187,16 @@ export function deadline(a: Activity, zone: string) {
 }
 
 export function dueState(a: Activity, now: number, zone: string) {
-  if (!open(a)) return null
   const limit = deadline(a, zone)
+  if(a.completedAt!==null && limit!==null) {
+    const late=a.deadlineTime ? a.completedAt>limit : a.completedAt>=limit
+    return late?'Completada fuera de plazo':'Completada en plazo'
+  }
+  if (!open(a)) return null
   if (limit !== null && limit <= now) return 'Plazo vencido'
-  if (limit !== null && limit - now <= dayMs) return 'Próxima a vencer'
-  if (a.plannedDate && a.plannedDate < localDate(now,zone)) return 'Planificación pasada'
+  if(a.deadlineDate===localDate(now,zone))return 'Vence hoy'
+  if (limit !== null && limit - now <= dayMs) return 'Plazo próximo a vencer'
+  if (!a.endTime && a.plannedDate && a.plannedDate < localDate(now,zone) && !occupies(a,localDate(now,zone))) return 'Planificación pasada'
   return null
 }
 

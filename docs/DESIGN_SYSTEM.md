@@ -59,3 +59,20 @@ En V0.1, comprueba la navegación lateral y la inferior, la lectura de prioridad
 2. Recorrer con Tab los controles. Alternar la casilla con Espacio y enviar con Enter. Comprobar ambos avisos, el error de entrada vacía y la restauración de los ejemplos.
 3. Revisar los anchos de 1440, 1280, 768, 390 y 360 px. Probar texto largo sin espacios. Los botones, el campo y la etiqueta de la casilla deben ofrecer al menos 44 px de alto con la escala habitual.
 4. Al cambiar colores, volver a medir los pares reales, incluidos los tintes. Objetivos de 4,5:1 para texto normal y 3:1 para texto grande y señales visuales necesarias de los controles. Estas comprobaciones parciales no certifican conformidad integral.
+
+## Presentación de V0.1.1
+
+La franja de prioridad acompaña al nombre de su nivel; la categoría aparece con un punto de color y una etiqueta independiente. Tareas, eventos y bloques muestran casilla, rombo y bandas respectivamente. Horario agrupa tarjetas por hora de inicio con una columna horaria en escritorio. En móvil la hora precede al grupo. Minimalista conserva la captura y el acceso a acciones en una sola columna, con menos indicadores y sin panel de progreso.
+
+## Formulario, horario y señales de V0.1.2
+
+El formulario reserva espacio para la cabecera y la barra inferior. Solo los campos se desplazan. La confirmación de descarte abre un diálogo centrado con foco inicial en Continuar edición. El selector de estado de la fila conserva los cinco estados y su texto accesible.
+
+En Horario, los intervalos simultáneos forman un grupo con carriles numerados. El ancho disponible determina cuántos carriles se pueden mostrar lado a lado. En móvil se leen en una columna. La señal emergente distingue aviso importante e informativo con texto. Desde Recordatorios se gestionan los avisos directamente en sus tarjetas.
+## V0.1.3 · Horario
+
+El eje vertical usa 104 píxeles por hora y el acento turquesa #2DD4BF. Las franjas muestran inicio arriba y fin abajo. Un intervalo breve tiene una etiqueta complementaria legible. El recorrido por teclado permite editar una franja y llegar a las acciones detalladas. El desplazamiento horizontal se limita al eje si el número de carriles o el formato de hora excede el ancho disponible. Las actividades sin hora y las de todo el día se consultan en grupos independientes.
+
+## Mejoras visuales futuras · horario compacto
+
+V013-03 propone un modo alternativo con tarjetas parcialmente superpuestas y desplazamiento lateral entre actividades coincidentes. Ganaría anchura para los títulos, con riesgo de ocultar intervalos breves y acciones. Evaluar un borde visible por tarjeta, orden cronológico de teclado, elevación de la tarjeta enfocada, gesto táctil y alternativa sin gestos. Comparar legibilidad con tres o más coincidencias y ampliación de texto antes de decidir. V0.1.4 mantiene los carriles proporcionales actuales.

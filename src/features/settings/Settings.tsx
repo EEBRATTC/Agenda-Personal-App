@@ -1,3 +1,6 @@
+import Installation from './Installation'
+import ClockField from '../../shared/components/ClockField'
+import { ChannelSettings } from '../reminders/Delivery'
 import { useState, type FormEvent } from 'react'
 import type { Agenda } from '../../app/useAgenda'
 import { downloadBackup, parseBackup } from '../../data/backup'
@@ -50,6 +53,7 @@ export function Categories({ data, agenda }: { data: AgendaData; agenda: Agenda 
       <p className="mb-4 wrap-anywhere">¿Eliminar «{remove.name}»? Sus actividades quedarán sin categoría.</p>
       <Button variant="danger" disabled={agenda.busy} onClick={()=>void agenda.update(d=>{
         d.categories = d.categories.filter(c=>c.id!==remove.id)
+        for(const s of d.series) if(s.template.categoryId===remove.id)s.template.categoryId=null
         for(const a of d.activities) if(a.categoryId===remove.id){a.categoryId=null;a.updatedAt=Date.now()}
       },'Categoría eliminada').then(ok=>{if(ok){setRemove(undefined);if(id===remove.id)clear()}})}>Confirmar eliminación</Button>
     </Modal>}
@@ -57,7 +61,7 @@ export function Categories({ data, agenda }: { data: AgendaData; agenda: Agenda 
 }
 
 export default function Settings({data,agenda}: {data:AgendaData;agenda:Agenda}) {
-  const [backup,setBackup] = useState<ReturnType<typeof parseBackup>>()
+  const [backup,setBackup] = useState<(ReturnType<typeof parseBackup> & {previous:AgendaData})>()
   const [error,setError] = useState('')
   const [zone,setZone] = useState(data.preferences.zone)
   function preference<K extends keyof Preferences>(key:K,value:Preferences[K]) {
@@ -65,9 +69,12 @@ export default function Settings({data,agenda}: {data:AgendaData;agenda:Agenda})
   }
 
   return <div className="space-y-4">
+    <Installation busy={agenda.busy} dirty={zone!==data.preferences.zone || Boolean(backup)}/>
     <section className={card}>
       <h2 className="font-semibold">Jornada y visualización</h2>
       <div className="grid gap-3 sm:grid-cols-2">
+        <label className="text-sm">Modo de agenda<select className={control} value={data.preferences.mode} onChange={e=>void preference('mode',e.target.value as Preferences['mode'])}><option value="full">Completo</option><option value="minimal">Minimalista</option></select></label>
+        <label className="text-sm">Hora predeterminada para avisos de inicio<ClockField label="Hora predeterminada para avisos de inicio" clock={data.preferences.clock} required className={control} value={data.preferences.reminderTime} change={value=>{if(value)void preference('reminderTime',value)}}/><span className="text-muted">Se aplica a nuevos avisos sin hora de inicio. Los guardados conservan su referencia.</span></label>
         <label className="text-sm">Vista predeterminada<select disabled={agenda.busy} className={control} value={data.preferences.view} onChange={e=>void preference('view',e.target.value as Preferences['view'])}>
           {views.map(v=><option key={v} value={v}>{viewLabels[v]}</option>)}</select></label>
         <label className="text-sm">Pendientes de días anteriores<select disabled={agenda.busy} className={control} value={data.preferences.missed} onChange={e=>void preference('missed',e.target.value as Preferences['missed'])}>
@@ -83,6 +90,7 @@ export default function Settings({data,agenda}: {data:AgendaData;agenda:Agenda})
           <Button type="submit" variant="secondary" disabled={agenda.busy}>Aplicar</Button>
         </form>
       </div>
+      <p className="text-sm text-muted">Las rutinas conservan su día original. Mover solo reprograma actividades puntuales con plazos compatibles.</p>
       <label className="flex min-h-11 items-center gap-2"><input className="accent-accent" type="checkbox" disabled={agenda.busy}
         checked={data.preferences.reminders} onChange={e=>void preference('reminders',e.target.checked)} /> Mostrar recordatorios internos</label>
     </section>
@@ -100,17 +108,19 @@ export default function Settings({data,agenda}: {data:AgendaData;agenda:Agenda})
           onChange={async e=>{
             const file=e.target.files?.[0]; e.target.value=''; setError('');setBackup(undefined)
             if(!file)return
-            try{if(file.size>25*1024*1024)throw new Error('El respaldo supera 25 MB.');setBackup(parseBackup(await file.text()))}
+            try{if(file.size>25*1024*1024)throw new Error('El respaldo supera 25 MB.');setBackup({...parseBackup(await file.text()),previous:data})}
             catch(err){setError(err instanceof Error?err.message:'No pudimos leer el archivo.')}
           }} />
       </label>
       {error && <p className="text-danger" role="alert">{error}</p>}
     </section>
+    <ChannelSettings data={data} agenda={agenda}/>
     <Categories data={data} agenda={agenda} />
     {backup && <Modal title="Restaurar respaldo" close={()=>setBackup(undefined)}>
       <p>Formato {backup.version} · {backup.data.activities.length} actividades · {backup.data.categories.length} categorías</p>
+      <p>{backup.data.quickItems.length} elementos rápidos · {backup.data.notes.length} notas · {backup.data.noteCategories.length} categorías de notas</p>
       <p className="my-3 text-sm text-muted">La restauración sustituye la agenda de este navegador. Guardaremos una copia recuperable de la agenda anterior.</p>
-      <Button variant="danger" disabled={agenda.busy} onClick={()=>void agenda.restore(backup.data).then(ok=>{if(ok)setBackup(undefined);else setError('No se pudo restaurar el archivo.')})}>Confirmar restauración</Button>
+      <Button variant="danger" disabled={agenda.busy} onClick={()=>void agenda.restore(backup.data,backup.previous).then(ok=>{if(ok)setBackup(undefined);else setError('No se pudo restaurar el archivo.')})}>Confirmar restauración</Button>
       {agenda.error && <p role="alert" className="mt-2 text-danger">{agenda.error}</p>}
     </Modal>}
   </div>

@@ -16,3 +16,7 @@
 | SEG-012 | Usar datos ficticios en issues, pull requests y documentación. Mantener los respaldos y los datos reales fuera de esos canales. |
 
 Antes de publicar, revisar lo que viajará al remoto. Las reglas de exclusión se aplican a archivos sin seguimiento. Git conserva los contenidos ya registrados en los commits anteriores.
+
+## Ejecución local de la PWA
+
+Reservar el origen local completo para Agenda Eduardo. Servir otro proyecto en ese origen podría darle acceso al almacenamiento. Mantener el servidor restringido a la interfaz de bucle local. Verificar los recursos de compilación antes de actualizarlos. La integridad de la precarga comprueba coherencia con el trabajador descargado. No autentica al servidor ni cifra los datos. Mantener los respaldos fuera de public, dist y Git.

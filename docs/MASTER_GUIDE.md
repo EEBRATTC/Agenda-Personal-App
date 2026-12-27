@@ -1,10 +1,12 @@
 # Agenda Eduardo — Guía Maestra V1.0
 
 **Fecha:** 16 de diciembre de 2026  
-**Estado:** implementación local V0.1, sujeta a revisión técnica\
+**Estado:** implementación local V0.2.0, sujeta a revisión técnica\
 **Nombre técnico provisional:** `agenda-eduardo`  
 **Propietario del producto:** Eduardo  
-**Último hito aprobado:** CODEX-004, sistema de diseño oscuro con acento turquesa.
+**Revisión personal más reciente:** V014-02 a V014-08 aprobados. V014-01 y V014-09 pendientes.
+
+> **Actualización de alcance por CODEX-014.** Para V0.2.0 prevalece la [PWA local](PWA.md) con lectura y escritura sin conexión. El plan de versiones original que figura a continuación es histórico en cuanto a fechas de nube, RF-066, RN-009 y modalidad de solo lectura. La autenticación y la persistencia central requieren una autorización posterior. IndexedDB sigue siendo la fuente de datos.
 
 ## 1. Visión y alcance
 
@@ -243,3 +245,13 @@ El encargo integral CODEX-005 a CODEX-009 adelanta calendario mensual y semanal,
 La versión local, la evidencia de pruebas y los puntos pendientes se registran en [V0.1_STATUS.md](V0.1_STATUS.md). La implementación y las validaciones no sustituyen la aprobación de la dirección técnica.
 
 Al cierre de CODEX-000, completado y aprobado, el proyecto aún no tenía repositorio, dependencias, frontend ni base de datos. Este archivo documenta requisitos, no acredita implementación. Las prioridades nuevas, criterios de salida y decisiones técnicas no cerradas son propuestas de dirección para revisión. El modelo relacional y el diseño de notificaciones se especificarán antes de implementarlos.
+
+### Ampliación local CODEX-010
+
+V0.1.1 adelanta rutinas diarias y presentación minimalista, y amplía planificación, tipos y avisos. La colaboración se limita a la propuesta de diseño para revisión. Consultar las [decisiones](DECISIONS.md) y la [matriz de aceptación](V0.1.1_ACCEPTANCE.md).
+
+CODEX-011 amplía la agenda local con los requisitos R18–R28. La revisión acumulativa se documenta en [V0.1.2_ACCEPTANCE.md](V0.1.2_ACCEPTANCE.md).
+
+### CODEX-012 y CODEX-013
+
+Tras la revisión dirigida de V0.1.3, V0.1.4 incorpora Lista rápida para pendientes informales y Notas para textos con categorías propias. Ninguno participa en la planificación, los recordatorios o las estadísticas. Se revisan el diagnóstico de almacenamiento, las fechas, los plazos y la entrada horaria. Se conserva el horario proporcional. Consultar [estado local](V0.1.4_STATUS.md) y [aceptación dirigida](V0.1.4_ACCEPTANCE.md).
